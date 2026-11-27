@@ -1,21 +1,19 @@
 import React from "react";
-import TableHeader from "./TableHeader";
-import TableBody from "./TableBody";
+import TableHeader from "./tableHeader";
+import TableBody from "./tableBody";
 
 const Table = ({ columns, sortColumn, onSort, data }) => {
   return (
-    <>
-      <div className="table-responsive">
-        <table className="table border table-bordered">
-          <TableHeader
-            columns={columns}
-            sortColumn={sortColumn}
-            onSort={onSort}
-          />
-          <TableBody data={data} columns={columns} />
-        </table>
-      </div>
-    </>
+    <div className="table-responsive">
+      <table className="table border table-bordered">
+        <TableHeader
+          columns={columns}
+          sortColumn={sortColumn}
+          onSort={onSort}
+        />
+        <TableBody columns={columns} data={data} />
+      </table>
+    </div>
   );
 };
 

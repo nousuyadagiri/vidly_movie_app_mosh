@@ -1,46 +1,46 @@
-import { RiFontSize } from "@remixicon/react";
-import React from "react";
+import React, { Component } from "react";
 
-const TableHeader = (props) => {
-  const { onSort, sortColumn: sortColumns, columns } = props;
+// columns: array
+// sortColumn: object
+// onSort: function
 
-  const raiseSort = (path) => {
-    const sortColumn = {
-      ...sortColumns,
-    };
-    if (sortColumn.path === path) {
+class TableHeader extends Component {
+  raiseSort = path => {
+    const sortColumn = { ...this.props.sortColumn };
+    if (sortColumn.path === path)
       sortColumn.order = sortColumn.order === "asc" ? "desc" : "asc";
-    } else {
+    else {
       sortColumn.path = path;
       sortColumn.order = "asc";
     }
-    onSort(sortColumn);
+    this.props.onSort(sortColumn);
   };
 
-  const renderSortIcon = (column) => {
-    if (column.path !== sortColumns.path) return null;
-    if (sortColumns.order === "asc")
-      return <i className="ri-arrow-up-line" style={{ fontSize: "12px" }}></i>;
-    return <i className="ri-arrow-down-line" style={{ fontSize: "12px" }}></i>;
+  renderSortIcon = column => {
+    const { sortColumn } = this.props;
+
+    if (column.path !== sortColumn.path) return null;
+    if (sortColumn.order === "asc") return <i className="fa fa-sort-asc" />;
+    return <i className="fa fa-sort-desc" />;
   };
 
-  return (
-    <>
+  render() {
+    return (
       <thead>
         <tr>
-          {columns.map((column) => (
+          {this.props.columns.map(column => (
             <th
               className="clickable"
-              key={column.path || column.path}
-              onClick={() => raiseSort(column.path)}
+              key={column.path || column.key}
+              onClick={() => this.raiseSort(column.path)}
             >
-              {column.lable} {renderSortIcon(column)}
+              {column.label} {this.renderSortIcon(column)}
             </th>
           ))}
         </tr>
       </thead>
-    </>
-  );
-};
+    );
+  }
+}
 
 export default TableHeader;

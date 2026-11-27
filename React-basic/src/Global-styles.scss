@@ -1,0 +1,49 @@
+@import "./index.css";
+
+$primary: rgb(var(--primary-color));
+// #00b5d6
+
+.text-primary {
+  color: $primary;
+}
+
+#root {
+  margin: 0 auto;
+  text-align: center;
+  min-width: 1250px;
+}
+
+.main-background {
+  background-color: $primary;
+  &.text-word {
+    color: #fff;
+  }
+}
+header {
+  background-color: #112222;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  .nav-link {
+    &.active {
+      color: #fff !important;
+    }
+    &:not(.active) {
+      color: rgba(255, 255, 255, 0.7) !important;
+    }
+  }
+}
+.view_password {
+  right: 16px;
+  top: 16px;
+  color: #aaacad;
+  cursor: pointer;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  /* min-width: 320px; */
+  min-height: 100vh;
+  /* background-image: linear-gradient(#e0c3fc, #8ec5fc); */
+  background-image: linear-gradient(#ce9eec, #3a7ff2);
+}

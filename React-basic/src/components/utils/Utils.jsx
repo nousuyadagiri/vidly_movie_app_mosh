@@ -1,0 +1,1 @@
+export const defaultUrl = "https://vidly-be-7uvm.onrender.com/api";

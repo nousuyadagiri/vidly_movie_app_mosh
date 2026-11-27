@@ -4,7 +4,7 @@ import { fetchData } from "./FetchData";
 import { useNavigate, Link } from "react-router-dom";
 import { useGloablContext } from "../../AppContext";
 import { toast } from "react-hot-toast";
-import ExampleReducer from './../reducer/ExampleReducer';
+import ExampleReducer from "../reducer/ExampleReducer";
 
 const Movies = () => {
   const navigate = useNavigate();
@@ -22,7 +22,7 @@ const Movies = () => {
   const getGenres = async () => {
     try {
       const data = await fetchData(
-        "https://vidly-be-7uvm.onrender.com/api/genres"
+        "https://vidly-be-7uvm.onrender.com/api/genres",
       );
       setGenresMovies(data);
     } catch (error) {
@@ -33,24 +33,24 @@ const Movies = () => {
   const getMovies = async () => {
     try {
       const data = await fetchData(
-        "https://vidly-be-7uvm.onrender.com/api/movies/"
+        "https://vidly-be-7uvm.onrender.com/api/movies/",
       );
       setMovies(data);
     } catch (error) {
       console.error(error);
     }
   };
-  
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-    
+
     setFormData((prevFormData) => ({
       ...prevFormData,
       [name]: value,
     }));
   };
-  
-// post new movies and new gneres
+
+  // post new movies and new gneres
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -58,13 +58,13 @@ const Movies = () => {
       if (formData.genreId) {
         response = await axios.post(
           "https://vidly-be-7uvm.onrender.com/api/movies/",
-          formData
+          formData,
         );
         toast.success("Movie added successfully!.");
       } else {
         response = await axios.post(
           "https://vidly-be-7uvm.onrender.com/api/genres",
-          formData
+          formData,
         );
       }
       console.log(response.data);
@@ -95,7 +95,7 @@ const Movies = () => {
   const handleDelete = async (movieId) => {
     try {
       await axios.delete(
-        `https://vidly-be-7uvm.onrender.com/api/movies/${movieId}`
+        `https://vidly-be-7uvm.onrender.com/api/movies/${movieId}`,
       );
       toast.success("Movie deleted successfully!.");
       getMovies(); // Refresh the movies list after deletion
@@ -105,9 +105,9 @@ const Movies = () => {
   };
 
   // child to parent data passing
-  const getDataParent =(dummyData)=>{
+  const getDataParent = (dummyData) => {
     console.log("data form child compo", dummyData);
-  }
+  };
 
   useEffect(() => {
     getGenres();
@@ -163,16 +163,23 @@ const Movies = () => {
 
             return (
               <tr key={_id}>
-                <td><Link className="text-decoration-underline" to={`/movies/${_id}`}>{title}</Link></td>
+                <td>
+                  <Link
+                    className="text-decoration-underline"
+                    to={`/movies/${_id}`}
+                  >
+                    {title}
+                  </Link>
+                </td>
                 <td>{name}</td>
                 <td>{numberInStock}</td>
                 <td>{dailyRentalRate}</td>
                 <td>
-                <Link to={`/movies/${_id}`}>
-                  <button className="btn btn-sm btn-warning me-2">
-                    View More
-                  </button>
-                </Link>
+                  <Link to={`/movies/${_id}`}>
+                    <button className="btn btn-sm btn-warning me-2">
+                      View More
+                    </button>
+                  </Link>
                   <button
                     type="button"
                     className="btn btn-sm btn-info me-2"
@@ -193,7 +200,7 @@ const Movies = () => {
           })}
         </tbody>
       </table>
-      
+
       {/* modal */}
       <div
         className="modal fade"

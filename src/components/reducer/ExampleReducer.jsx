@@ -1,6 +1,6 @@
 import React, { useReducer, useState } from "react";
 
-import { data } from "./../data";
+import { data } from "../data";
 
 const defaultState = {
   people: data,
@@ -11,7 +11,7 @@ const newName = "Updated Name";
 const reducer = (state, action) => {
   if (action.type === "REMOVE_PERSON") {
     const newPerson = state.people.filter(
-      (eachItem) => eachItem.id !== action.payload
+      (eachItem) => eachItem.id !== action.payload,
     );
     return { ...state, people: newPerson };
   }
@@ -19,7 +19,7 @@ const reducer = (state, action) => {
     const updatedPeople = state.people.map((eachPeople) =>
       eachPeople.id === action.payload.id
         ? { ...eachPeople, name: action.payload.newName }
-        : eachPeople
+        : eachPeople,
     );
 
     return { ...state, people: updatedPeople };
